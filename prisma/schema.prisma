@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String   @id @default(uuid())
+  email          String   @unique
+  hashedPassword String
+  fullName       String
+  role           String   @default("VIEWER")
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  predictions Prediction[]
+  auditLogs   AuditLog[]
+}
+
+model Employee {
+  id                      String   @id @default(uuid())
+  employeeId              String   @unique
+  name                    String
+  age                     Int
+  department              String
+  jobRole                 String
+  monthlyIncome           Float
+  jobSatisfaction         Int
+  workLifeBalance         Int
+  yearsAtCompany          Int
+  distanceFromHome        Float
+  overtime                String
+  maritalStatus           String?
+  education               Int?
+  numCompaniesWorked      Int?
+  totalWorkingYears       Int?
+  trainingTimesLastYear   Int?
+  yearsSinceLastPromotion Int?
+  yearsWithCurrManager    Int?
+  status                  String   @default("active")
+  createdAt               DateTime @default(now())
+  updatedAt               DateTime @updatedAt
+
+  predictions Prediction[]
+}
+
+model Prediction {
+  id                    String   @id @default(uuid())
+  employeeId            String?
+  prediction            String
+  probability           Float
+  riskLevel             String
+  riskScore             Float
+  shapValues            String?
+  topRiskFactors        String?
+  topRetentionFactors   String?
+  recommendations       String?
+  inputData             String
+  createdBy             String?
+  createdAt             DateTime @default(now())
+
+  employee Employee? @relation(fields: [employeeId], references: [id])
+  user     User?     @relation(fields: [createdBy], references: [id])
+}
+
+model AuditLog {
+  id           String   @id @default(uuid())
+  userId       String?
+  action       String
+  resourceType String
+  resourceId   String?
+  details      String?
+  ipAddress    String?
+  userAgent    String?
+  createdAt    DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id])
+}
