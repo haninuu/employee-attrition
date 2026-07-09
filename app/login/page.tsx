@@ -98,16 +98,13 @@ export default function LoginPage() {
                 <label className="block text-xs font-bold uppercase tracking-wide text-slate-600 dark:text-slate-400">
                   Password
                 </label>
-                <a
-                  href="#"
+                <button
+                  type="button"
                   className="text-xs font-semibold text-indigo-500 hover:text-indigo-600"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    alert('Demo password is: password123');
-                  }}
+                  onClick={() => setPassword('password123')}
                 >
-                  Forgot password?
-                </a>
+                  Use demo password
+                </button>
               </div>
               <div className="relative mt-2">
                 <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 dark:text-slate-500">
@@ -155,7 +152,7 @@ export default function LoginPage() {
           </form>
 
           {/* Quick Demo Login Grid */}
-          <div className="mt-8 border-t border-slate-100 pt-6 dark:border-slate-850">
+          <div className="mt-8 border-t border-slate-100 pt-6 dark:border-slate-800">
             <span className="block text-center text-xs font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
               Quick Sandbox Access
             </span>

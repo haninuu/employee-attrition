@@ -294,7 +294,7 @@ export default function PredictionPage() {
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/40">
                 <Brain size={24} />
               </div>
-              <h4 className="mt-4 font-bold text-slate-700 dark:text-slate-350">Awaiting Simulator Parameters</h4>
+              <h4 className="mt-4 font-bold text-slate-700 dark:text-slate-300">Awaiting Simulator Parameters</h4>
               <p className="mt-1.5 max-w-xs text-xs text-slate-400 leading-relaxed">
                 Configure features in the left pane and click &quot;Run ML Forecast&quot; to compile attrition reports.
               </p>
@@ -325,7 +325,7 @@ export default function PredictionPage() {
                   </span>
                 </div>
 
-                <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3 items-center border-t border-slate-100 pt-6 dark:border-slate-850">
+                <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-3 items-center border-t border-slate-100 pt-6 dark:border-slate-800">
                   <div className="flex flex-col text-center sm:text-left">
                     <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Risk Probability</span>
                     <span className="mt-1 text-3xl font-extrabold text-slate-900 dark:text-white">
@@ -409,7 +409,7 @@ export default function PredictionPage() {
                       <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-indigo-100 text-indigo-600 font-bold dark:bg-indigo-900/60 dark:text-indigo-400">
                         {idx + 1}
                       </div>
-                      <p className="font-semibold text-slate-750 dark:text-slate-350 leading-relaxed">
+                      <p className="font-semibold text-slate-700 dark:text-slate-300 leading-relaxed">
                         {rec}
                       </p>
                     </div>

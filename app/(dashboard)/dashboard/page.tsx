@@ -356,7 +356,7 @@ export default function DashboardPage() {
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm text-slate-500 dark:text-slate-400">
-                <thead className="bg-slate-55 bg-slate-50/50 text-xs font-bold uppercase tracking-wider text-slate-400 dark:bg-slate-900/40 dark:text-slate-500">
+                <thead className="bg-slate-50/50 text-xs font-bold uppercase tracking-wider text-slate-400 dark:bg-slate-900/40 dark:text-slate-500">
                   <tr>
                     <th className="px-6 py-4">Employee ID</th>
                     <th className="px-6 py-4">Name</th>
@@ -383,7 +383,7 @@ export default function DashboardPage() {
                       <td className="whitespace-nowrap px-6 py-4.5">{emp.jobRole}</td>
                       <td className="whitespace-nowrap px-6 py-4.5 text-center">
                         <span
-                          className="rounded-full px-2.5 py-0.5 text-2xs font-bold uppercase tracking-wider"
+                          className="rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider"
                           style={{
                             backgroundColor: `${RISK_COLORS[emp.riskLevel as keyof typeof RISK_COLORS]}15`,
                             color: RISK_COLORS[emp.riskLevel as keyof typeof RISK_COLORS],

@@ -69,7 +69,7 @@ export async function GET(req: Request) {
     });
 
     // Map predictions to make sorting simpler in JS for custom fields if requested
-    let employees = employeesRaw.map((emp) => {
+    const employees = employeesRaw.map((emp) => {
       const pred = emp.predictions[0];
       return {
         id: emp.id,

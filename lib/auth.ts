@@ -1,6 +1,5 @@
 import bcrypt from 'bcryptjs';
 import { SignJWT, jwtVerify } from 'jose';
-import { prisma } from './prisma';
 
 const JWT_SECRET = new TextEncoder().encode(
   process.env.JWT_SECRET || 'your-super-secret-key-change-in-production'
@@ -43,7 +42,7 @@ export async function verifyToken(token: string): Promise<JWTPayload | null> {
   }
 }
 
-export async function getUserFromRequest(req: Request): Promise<{ id: string; email: string; role: string; fullName: string } | null> {
+export async function getUserFromRequest(req: Request): Promise<JWTPayload | null> {
   try {
     let token = '';
     

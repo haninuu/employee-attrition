@@ -139,7 +139,7 @@ export default function ReportsPage() {
           <button
             onClick={handleExportCSV}
             disabled={loading || !data}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-650 px-4.5 py-3 text-xs font-bold text-white shadow-md transition-opacity hover:opacity-95"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4.5 py-3 text-xs font-bold text-white shadow-md transition-opacity hover:opacity-95"
           >
             <Download size={14} />
             <span>Export CSV Sheet</span>
@@ -176,7 +176,7 @@ export default function ReportsPage() {
 
           {/* Key aggregated stats grid */}
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <div className="rounded-xl bg-slate-50 p-5 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-850">
+            <div className="rounded-xl bg-slate-50 p-5 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Total Headcount</span>
               <div className="mt-1.5 text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
                 <Users size={18} className="text-slate-450" />
@@ -184,7 +184,7 @@ export default function ReportsPage() {
               </div>
             </div>
 
-            <div className="rounded-xl bg-slate-50 p-5 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-850">
+            <div className="rounded-xl bg-slate-50 p-5 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Overall Attrition Risk</span>
               <div className="mt-1.5 text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
                 <TrendingUp size={18} className="text-slate-450" />
@@ -192,7 +192,7 @@ export default function ReportsPage() {
               </div>
             </div>
 
-            <div className="rounded-xl bg-slate-50 p-5 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-850">
+            <div className="rounded-xl bg-slate-50 p-5 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">High Risk Cases</span>
               <div className="mt-1.5 text-2xl font-extrabold text-red-500 flex items-center gap-2">
                 <AlertTriangle size={18} />
@@ -200,7 +200,7 @@ export default function ReportsPage() {
               </div>
             </div>
 
-            <div className="rounded-xl bg-slate-50 p-5 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-850">
+            <div className="rounded-xl bg-slate-50 p-5 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-800">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wide">Avg Satisfaction</span>
               <div className="mt-1.5 text-2xl font-extrabold text-emerald-500 flex items-center gap-2">
                 <Award size={18} />
@@ -229,12 +229,12 @@ export default function ReportsPage() {
                   {data.departmentSummary.map((d) => (
                     <tr key={d.department}>
                       <td className="px-5 py-3 font-semibold text-slate-900 dark:text-white">{d.department}</td>
-                      <td className="px-5 py-3 font-medium text-slate-700 dark:text-slate-350">{d.headcount}</td>
+                      <td className="px-5 py-3 font-medium text-slate-700 dark:text-slate-300">{d.headcount}</td>
                       <td className="px-5 py-3 text-center">{d.predictedAttritionCount}</td>
                       <td className="px-5 py-3 text-center font-bold text-slate-800 dark:text-white">
                         {d.attritionRate}%
                       </td>
-                      <td className="px-5 py-3 text-center font-bold text-slate-850 dark:text-slate-300">
+                      <td className="px-5 py-3 text-center font-bold text-slate-800 dark:text-slate-300">
                         {d.avgRiskScore}%
                       </td>
                     </tr>
@@ -256,15 +256,15 @@ export default function ReportsPage() {
                 data.recommendations.map((rec, idx) => (
                   <div
                     key={idx}
-                    className="flex items-start gap-4 rounded-xl border border-slate-100 p-4 dark:border-slate-850 bg-slate-50/30 dark:bg-slate-900/10"
+                    className="flex items-start gap-4 rounded-xl border border-slate-100 p-4 dark:border-slate-800 bg-slate-50/30 dark:bg-slate-900/10"
                   >
                     <span
                       className={`rounded px-2.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wide shrink-0 ${
                         rec.priority === 'High'
-                          ? 'bg-red-50 text-red-650 border border-red-100 dark:bg-red-950/20 dark:text-red-400 dark:border-red-950/30'
+                          ? 'bg-red-50 text-red-600 border border-red-100 dark:bg-red-950/20 dark:text-red-400 dark:border-red-950/30'
                           : rec.priority === 'Medium'
-                          ? 'bg-amber-50 text-amber-650 border border-amber-100 dark:bg-amber-950/20 dark:text-amber-400'
-                          : 'bg-indigo-50 text-indigo-650 border border-indigo-100 dark:bg-indigo-950/20 dark:text-indigo-400'
+                          ? 'bg-amber-50 text-amber-600 border border-amber-100 dark:bg-amber-950/20 dark:text-amber-400'
+                          : 'bg-indigo-50 text-indigo-600 border border-indigo-100 dark:bg-indigo-950/20 dark:text-indigo-400'
                       }`}
                     >
                       {rec.priority}
@@ -311,7 +311,7 @@ export default function ReportsPage() {
                     data.highRiskList.map((e) => (
                       <tr key={e.employeeId}>
                         <td className="px-5 py-3 font-semibold text-slate-900 dark:text-white">{e.employeeId}</td>
-                        <td className="px-5 py-3 font-medium text-slate-700 dark:text-slate-350">{e.name}</td>
+                        <td className="px-5 py-3 font-medium text-slate-700 dark:text-slate-300">{e.name}</td>
                         <td className="px-5 py-3">{e.department}</td>
                         <td className="px-5 py-3">{e.jobRole}</td>
                         <td className="px-5 py-3 text-center font-bold text-red-500">{e.riskScore}%</td>

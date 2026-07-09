@@ -149,7 +149,7 @@ export default function BulkPredictionPage() {
         </div>
         <button
           onClick={handleDownloadSample}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4.5 py-3 text-xs font-bold text-slate-700 shadow-sm transition-colors hover:bg-slate-50 dark:border-slate-800 dark:bg-[#151f32] dark:text-slate-350 dark:hover:bg-slate-800"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4.5 py-3 text-xs font-bold text-slate-700 shadow-sm transition-colors hover:bg-slate-50 dark:border-slate-800 dark:bg-[#151f32] dark:text-slate-300 dark:hover:bg-slate-800"
         >
           <Download size={14} />
           <span>Download Sample CSV</span>
@@ -165,11 +165,11 @@ export default function BulkPredictionPage() {
             onDrop={handleDrop}
             className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 bg-white p-8 text-center transition-all hover:border-indigo-500 dark:border-slate-800 dark:bg-[#151f32]"
           >
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-indigo-650 dark:bg-indigo-950/40">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/40">
               <UploadCloud size={24} />
             </div>
-            <h4 className="mt-4 font-bold text-slate-800 dark:text-slate-350 text-sm">Upload Spreadsheet</h4>
-            <p className="mt-1 text-2xs text-slate-400">Drag and drop file here, or click to browse</p>
+            <h4 className="mt-4 font-bold text-slate-800 dark:text-slate-300 text-sm">Upload Spreadsheet</h4>
+            <p className="mt-1 text-[10px] text-slate-400">Drag and drop file here, or click to browse</p>
             <input
               type="file"
               ref={fileInputRef}
@@ -180,15 +180,15 @@ export default function BulkPredictionPage() {
             <button
               type="button"
               onClick={triggerFileSelect}
-              className="mt-5 rounded-lg border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 dark:border-slate-850 dark:text-slate-400"
+              className="mt-5 rounded-lg border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:text-slate-400"
             >
               Choose File
             </button>
 
             {file && (
-              <div className="mt-5 flex items-center gap-2 rounded-xl bg-slate-50 p-2.5 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-850">
+              <div className="mt-5 flex items-center gap-2 rounded-xl bg-slate-50 p-2.5 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800">
                 <FileSpreadsheet size={16} className="text-emerald-500" />
-                <span className="max-w-[150px] truncate text-2xs font-bold text-slate-600 dark:text-slate-400">
+                <span className="max-w-[150px] truncate text-[10px] font-bold text-slate-600 dark:text-slate-400">
                   {file.name}
                 </span>
               </div>
@@ -205,14 +205,14 @@ export default function BulkPredictionPage() {
           
           {/* Validation Help Box */}
           <div className="rounded-2xl bg-indigo-50/20 border border-indigo-100/30 p-4 text-xs dark:bg-indigo-950/10 dark:border-indigo-950/20 space-y-2">
-            <h5 className="font-bold text-slate-800 dark:text-slate-250 flex items-center gap-1">
+            <h5 className="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1">
               <Info size={14} className="text-indigo-500" />
               <span>CSV Format Guidelines</span>
             </h5>
-            <p className="text-slate-400 leading-relaxed text-2xs">
+            <p className="text-slate-400 leading-relaxed text-[10px]">
               Upload a comma-separated value (.csv) file with column headers matching the following attributes:
             </p>
-            <ul className="list-disc pl-4 space-y-0.5 text-2xs font-medium text-slate-400">
+            <ul className="list-disc pl-4 space-y-0.5 text-[10px] font-medium text-slate-400">
               <li>Employee ID (unique identifier)</li>
               <li>Name (full name string)</li>
               <li>Age (numeric between 18-65)</li>
@@ -231,16 +231,16 @@ export default function BulkPredictionPage() {
         {/* Right Side: Results */}
         <div className="lg:col-span-2 space-y-6">
           {errorMsg && (
-            <div className="flex items-center gap-2 rounded-xl bg-red-50 p-4 text-xs font-semibold text-red-650 dark:bg-red-950/20 dark:text-red-400 border border-red-100 dark:border-red-950/40">
+            <div className="flex items-center gap-2 rounded-xl bg-red-50 p-4 text-xs font-semibold text-red-600 dark:bg-red-950/20 dark:text-red-400 border border-red-100 dark:border-red-950/40">
               <AlertCircle size={16} />
               <span>{errorMsg}</span>
             </div>
           )}
 
           {!summary && !loading && (
-            <div className="flex h-full min-h-[350px] flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-white p-8 text-center dark:border-slate-850 dark:bg-[#151f32]">
-              <FileSpreadsheet size={32} className="text-slate-350 dark:text-slate-650" />
-              <h4 className="mt-4 font-bold text-slate-700 dark:text-slate-350">Awaiting File Submission</h4>
+            <div className="flex h-full min-h-[350px] flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-white p-8 text-center dark:border-slate-800 dark:bg-[#151f32]">
+              <FileSpreadsheet size={32} className="text-slate-300 dark:text-slate-600" />
+              <h4 className="mt-4 font-bold text-slate-700 dark:text-slate-300">Awaiting File Submission</h4>
               <p className="mt-1 max-w-xs text-xs text-slate-400 leading-relaxed">
                 Provide a valid CSV employee database file and run batch forecasting to render charts and export statistics.
               </p>
@@ -248,7 +248,7 @@ export default function BulkPredictionPage() {
           )}
 
           {loading && (
-            <div className="flex h-full min-h-[350px] flex-col items-center justify-center rounded-2xl bg-white dark:bg-[#151f32] p-8 text-center border border-slate-100 dark:border-slate-850">
+            <div className="flex h-full min-h-[350px] flex-col items-center justify-center rounded-2xl bg-white dark:bg-[#151f32] p-8 text-center border border-slate-100 dark:border-slate-800">
               <div className="h-10 w-10 animate-spin rounded-full border-4 border-indigo-200 border-t-indigo-600" />
               <p className="mt-4 text-xs font-semibold text-slate-500">Forecasting attrition risk factors for bulk batch...</p>
             </div>
@@ -258,16 +258,16 @@ export default function BulkPredictionPage() {
             <div className="space-y-6">
               {/* Batch Summary Panel */}
               <div className="grid grid-cols-3 gap-4">
-                <div className="rounded-xl border border-slate-100 bg-white p-4 shadow-sm dark:border-slate-850 dark:bg-[#151f32]">
-                  <span className="text-2xs font-bold text-slate-400 uppercase tracking-wider">Total Evaluated</span>
+                <div className="rounded-xl border border-slate-100 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-[#151f32]">
+                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Total Evaluated</span>
                   <div className="mt-1 text-2xl font-extrabold text-slate-900 dark:text-white">{summary.totalRows}</div>
                 </div>
-                <div className="rounded-xl border border-slate-100 bg-white p-4 shadow-sm dark:border-slate-850 dark:bg-[#151f32]">
-                  <span className="text-2xs font-bold text-emerald-500 uppercase tracking-wider">Successful</span>
+                <div className="rounded-xl border border-slate-100 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-[#151f32]">
+                  <span className="text-[10px] font-bold text-emerald-500 uppercase tracking-wider">Successful</span>
                   <div className="mt-1 text-2xl font-extrabold text-emerald-500">{summary.processedCount}</div>
                 </div>
-                <div className="rounded-xl border border-slate-100 bg-white p-4 shadow-sm dark:border-slate-850 dark:bg-[#151f32]">
-                  <span className="text-2xs font-bold text-red-500 uppercase tracking-wider">Errors/Skipped</span>
+                <div className="rounded-xl border border-slate-100 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-[#151f32]">
+                  <span className="text-[10px] font-bold text-red-500 uppercase tracking-wider">Errors/Skipped</span>
                   <div className="mt-1 text-2xl font-extrabold text-red-500">{summary.failedCount}</div>
                 </div>
               </div>
@@ -279,7 +279,7 @@ export default function BulkPredictionPage() {
                     <AlertCircle size={14} />
                     <span>Errors Encountered ({errors.length})</span>
                   </h5>
-                  <div className="max-h-24 overflow-y-auto space-y-1 text-2xs text-amber-700 dark:text-amber-300 font-medium">
+                  <div className="max-h-24 overflow-y-auto space-y-1 text-[10px] text-amber-700 dark:text-amber-300 font-medium">
                     {errors.map((err, idx) => (
                       <div key={idx}>
                         Row {err.row}: {err.error}
@@ -296,7 +296,7 @@ export default function BulkPredictionPage() {
                     <h4 className="text-sm font-bold text-slate-900 dark:text-white">Batch Forecasting Output</h4>
                     <button
                       onClick={handleExportCSV}
-                      className="inline-flex items-center gap-1 text-xs font-bold text-indigo-500 hover:text-indigo-650"
+                      className="inline-flex items-center gap-1 text-xs font-bold text-indigo-500 hover:text-indigo-600"
                     >
                       <FileDown size={14} />
                       <span>Export as CSV</span>
@@ -304,7 +304,7 @@ export default function BulkPredictionPage() {
                   </div>
                   <div className="overflow-x-auto max-h-[350px]">
                     <table className="w-full text-left text-xs text-slate-500 dark:text-slate-400">
-                      <thead className="bg-slate-50/50 text-2xs font-bold uppercase tracking-wider text-slate-400 dark:bg-slate-900/40 dark:text-slate-500 sticky top-0 bg-white z-10">
+                      <thead className="bg-slate-50/50 text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:bg-slate-900/40 dark:text-slate-500 sticky top-0 bg-white z-10">
                         <tr>
                           <th className="px-5 py-3">Employee ID</th>
                           <th className="px-5 py-3">Name</th>
@@ -314,13 +314,13 @@ export default function BulkPredictionPage() {
                           <th className="px-5 py-3 text-center">Prediction</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100 dark:divide-slate-850">
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
                         {results.map((r, idx) => (
                           <tr key={idx} className="hover:bg-slate-50/40 dark:hover:bg-slate-900/10">
                             <td className="px-5 py-3 font-semibold text-slate-900 dark:text-white">
                               {r.employeeId}
                             </td>
-                            <td className="px-5 py-3 font-medium text-slate-700 dark:text-slate-350">{r.name}</td>
+                            <td className="px-5 py-3 font-medium text-slate-700 dark:text-slate-300">{r.name}</td>
                             <td className="px-5 py-3">{r.department}</td>
                             <td className="px-5 py-3">{r.jobRole}</td>
                             <td className="px-5 py-3 text-center font-bold text-slate-800 dark:text-white">
@@ -330,8 +330,8 @@ export default function BulkPredictionPage() {
                               <span
                                 className={`rounded-full px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wide border ${
                                   r.prediction === 'Leave'
-                                    ? 'bg-red-50 text-red-650 border-red-100 dark:bg-red-950/20 dark:text-red-400'
-                                    : 'bg-emerald-50 text-emerald-650 border-emerald-100 dark:bg-emerald-950/20 dark:text-emerald-400'
+                                    ? 'bg-red-50 text-red-600 border-red-100 dark:bg-red-950/20 dark:text-red-400'
+                                    : 'bg-emerald-50 text-emerald-600 border-emerald-100 dark:bg-emerald-950/20 dark:text-emerald-400'
                                 }`}
                               >
                                 {r.prediction}

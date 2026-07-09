@@ -187,7 +187,7 @@ export default function EmployeeDetailPage() {
         <p className="text-sm font-semibold text-red-600 dark:text-red-400">{error || 'Employee not found'}</p>
         <button
           onClick={() => router.push('/employees')}
-          className="mt-4 rounded-xl bg-indigo-650 px-4 py-2 text-xs font-semibold text-white"
+          className="mt-4 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white"
         >
           Back to Directory
         </button>
@@ -235,7 +235,7 @@ export default function EmployeeDetailPage() {
               </button>
               <button
                 onClick={handleSaveSimulation}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-indigo-750"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-indigo-700"
               >
                 <Check size={14} />
                 <span>Save Updates</span>
@@ -257,13 +257,13 @@ export default function EmployeeDetailPage() {
               </div>
               <h2 className="mt-4 text-xl font-bold text-slate-900 dark:text-white">{employee.name}</h2>
               <span className="text-xs text-slate-400">{employee.jobRole} ({employee.department})</span>
-              <span className="mt-1 rounded bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-500 uppercase dark:bg-slate-850 dark:text-slate-400">
+              <span className="mt-1 rounded bg-slate-100 px-2 py-0.5 text-[10px] font-bold text-slate-500 uppercase dark:bg-slate-800 dark:text-slate-400">
                 ID: {employee.employeeId}
               </span>
             </div>
 
             {/* Profile items details */}
-            <div className="mt-8 space-y-4.5 border-t border-slate-100 pt-6 text-sm dark:border-slate-850">
+            <div className="mt-8 space-y-4.5 border-t border-slate-100 pt-6 text-sm dark:border-slate-800">
               {/* Age */}
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Demographic</span>
@@ -433,7 +433,7 @@ export default function EmployeeDetailPage() {
 
             {/* Score display */}
             {prediction && (
-              <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3 items-center border-t border-slate-100 pt-6 dark:border-slate-850">
+              <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-3 items-center border-t border-slate-100 pt-6 dark:border-slate-800">
                 <div className="flex flex-col text-center sm:text-left">
                   <span className="text-xs font-bold text-slate-400 uppercase tracking-wide">Risk Probability</span>
                   <span className="mt-2 text-4xl font-extrabold text-slate-900 dark:text-white">
@@ -459,7 +459,7 @@ export default function EmployeeDetailPage() {
                       }}
                     />
                   </div>
-                  <div className="flex items-center justify-between text-2xs font-bold uppercase tracking-wider text-slate-400">
+                  <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
                     <span>Low Attrition (0-30)</span>
                     <span>Medium (30-70)</span>
                     <span>High Risk (70-100)</span>
@@ -530,7 +530,7 @@ export default function EmployeeDetailPage() {
                     <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded bg-indigo-100 text-indigo-600 font-bold dark:bg-indigo-900/60 dark:text-indigo-400">
                       {idx + 1}
                     </div>
-                    <p className="font-semibold text-slate-750 dark:text-slate-350 leading-relaxed">
+                    <p className="font-semibold text-slate-700 dark:text-slate-300 leading-relaxed">
                       {rec}
                     </p>
                   </div>

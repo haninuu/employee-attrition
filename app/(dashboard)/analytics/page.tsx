@@ -139,7 +139,7 @@ export default function AnalyticsPage() {
             <select
               value={selectedDept}
               onChange={(e) => setSelectedDept(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-700 outline-none focus:border-indigo-500 focus:bg-white dark:border-slate-850 dark:bg-slate-900/60 dark:text-slate-350"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-700 outline-none focus:border-indigo-500 focus:bg-white dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-300"
             >
               <option value="">All Departments</option>
               {DEPARTMENTS.map((d) => (
@@ -154,7 +154,7 @@ export default function AnalyticsPage() {
             <select
               value={selectedRole}
               onChange={(e) => setSelectedRole(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-700 outline-none focus:border-indigo-500 focus:bg-white dark:border-slate-850 dark:bg-slate-900/60 dark:text-slate-350"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs text-slate-700 outline-none focus:border-indigo-500 focus:bg-white dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-300"
             >
               <option value="">All Job Roles</option>
               {JOB_ROLES.map((r) => (
@@ -290,27 +290,27 @@ export default function AnalyticsPage() {
                       {ot.overtime}
                     </span>
                     <span
-                      className={`rounded-full px-2.5 py-0.5 text-2xs font-extrabold uppercase tracking-wide border ${
+                      className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide border ${
                         ot.overtime === 'Overtime Required'
-                          ? 'bg-red-50 text-red-650 border-red-100 dark:bg-red-950/20 dark:text-red-400'
-                          : 'bg-emerald-50 text-emerald-650 border-emerald-100 dark:bg-emerald-950/20 dark:text-emerald-400'
+                          ? 'bg-red-50 text-red-600 border-red-100 dark:bg-red-950/20 dark:text-red-400'
+                          : 'bg-emerald-50 text-emerald-600 border-emerald-100 dark:bg-emerald-950/20 dark:text-emerald-400'
                       }`}
                     >
                       Rate: {ot.rate}%
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-4 border-t border-slate-100 pt-4 dark:border-slate-850">
+                  <div className="grid grid-cols-2 gap-4 border-t border-slate-100 pt-4 dark:border-slate-800">
                     <div>
-                      <span className="text-3xs font-bold uppercase tracking-wider text-slate-400">Headcount</span>
+                      <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">Headcount</span>
                       <div className="mt-0.5 text-base font-extrabold text-slate-800 dark:text-slate-200">
-                        {ot.count} <span className="text-2xs font-medium text-slate-400">staff</span>
+                        {ot.count} <span className="text-[10px] font-medium text-slate-400">staff</span>
                       </div>
                     </div>
                     <div>
-                      <span className="text-3xs font-bold uppercase tracking-wider text-slate-400">Avg Job Satisfaction</span>
+                      <span className="text-[9px] font-bold uppercase tracking-wider text-slate-400">Avg Job Satisfaction</span>
                       <div className="mt-0.5 text-base font-extrabold text-slate-800 dark:text-slate-200">
-                        {ot.avgSatisfaction} <span className="text-2xs font-medium text-slate-400">/ 4.0</span>
+                        {ot.avgSatisfaction} <span className="text-[10px] font-medium text-slate-400">/ 4.0</span>
                       </div>
                     </div>
                   </div>
